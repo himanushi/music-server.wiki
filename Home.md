@@ -1,1 +1,1 @@
-使い方とか色々書く
+プロジェクト管理は[こちら](https://github.com/users/himanushi/projects/2)
