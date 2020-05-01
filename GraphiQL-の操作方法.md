@@ -1,17 +1,42 @@
-### 欠けてるアルバムを追加したい
+### アーティスト追加したい
+```
+mutation {
+  upsertArtist(input: {
+    appleMusicId: "id",
+    spotifyId: "id"
+  }){
+    artists{
+      name
+      appleMusicArtists {
+        name
+      }
+      spotifyArtists {
+        name
+      }
+      albums {
+        name
+      }
+    }
+  }
+}
+```
+
+### アルバムを追加したい
 ```graphql
 mutation {
   upsertAlbum(input: {
-    appleMusicIds: ["409312178"],
+    albumId: "id",
+    appleMusicId: "id",
+    spotifyId: "id"
   }) {
     albums {
       id
       releaseDate
-      appleMusicAlbum	{
+      appleMusicAlbum {
         id
         name
       }
-      itunesAlbum	{
+      itunesAlbum {
         id
         name
       }
