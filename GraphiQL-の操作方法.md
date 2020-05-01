@@ -1,5 +1,5 @@
 ### アーティスト追加したい
-```
+```graphql
 mutation {
   upsertArtist(input: {
     appleMusicId: "id",
