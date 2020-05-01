@@ -49,3 +49,29 @@ mutation {
   }
 }
 ```
+
+### ステータスを変更したい
+```graphql
+mutation {
+  changeStatus(input: {
+    id: "id",
+    status: PENDING
+  }){
+    model {
+      __typename
+      ... on Artist {
+        name
+        status
+      }
+      ... on Album {
+        name
+        status
+      }
+      ... on Track {
+        name
+        status
+      }
+    }
+  }
+}
+```
