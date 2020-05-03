@@ -137,7 +137,7 @@ mutation uncompactAlbum {
 }
 ```
 
-### 別アルバムを同一アルバムとして認識させたい
+### 別アルバムを同一アルバムとして混合したい
 収録曲数によって別アルバムとして認識されている場合に使用する
 ```graphql
 mutation mixAlbum {
@@ -145,6 +145,33 @@ mutation mixAlbum {
     albumIds: ["abm171cbefd77f75", "abm171cbf37ea54d"]
   }) {
     album {
+      id
+      releaseDate
+      appleMusicAlbum {
+        id
+        name
+      }
+      itunesAlbum {
+        id
+        name
+      }
+      spotifyAlbum {
+        id
+        name
+      }
+    }
+    error
+  }
+}
+```
+
+### 混合アルバムを解除したい
+```graphql
+mutation unmixAlbum {
+  unmixAlbum(input: {
+    albumId: "id"
+  }) {
+    albums {
       id
       releaseDate
       appleMusicAlbum {
