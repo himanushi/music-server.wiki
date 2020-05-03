@@ -1,7 +1,8 @@
-### アーティストを追加したい
+### アーティストを追加更新したい
 ```graphql
 mutation upsertArtist {
   upsertArtist(input: {
+    name: "植松伸夫",
     appleMusicId: "id",
     spotifyId: "id"
   }){
@@ -21,7 +22,7 @@ mutation upsertArtist {
 }
 ```
 
-### アルバムを追加したい
+### アルバムを追加更新したい
 ```graphql
 mutation upsertAlbum {
   upsertAlbum(input: {
@@ -50,7 +51,7 @@ mutation upsertAlbum {
 }
 ```
 
-### ステータスを変更したい
+### ステータスを変更したい(Artist, Album, Track のみ)
 ```graphql
 mutation changeStatus {
   changeStatus(input: {
