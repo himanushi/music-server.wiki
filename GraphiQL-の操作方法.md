@@ -1,4 +1,4 @@
-### アーティストを追加更新したい
+### アーティストを追加または更新したい
 ```graphql
 mutation upsertArtist {
   upsertArtist(input: {
@@ -22,7 +22,7 @@ mutation upsertArtist {
 }
 ```
 
-### アルバムを追加更新したい
+### アルバムを追加または更新したい
 ```graphql
 mutation upsertAlbum {
   upsertAlbum(input: {
@@ -78,11 +78,13 @@ mutation changeStatus {
 ```
 
 ### 複数アルバムを単一アルバムへ統合する
+albumIdsForSpotify または albumIdsForAppleMusic のどちらかに入力する
 ```graphql
 mutation compactAlbum {
   compactAlbum(input: {
     name: "オリジナル・サウンドトラック 風の伝説ザナドゥ",
-    ids: ["abm171ce33efd7d4", "abm171ce340ea0af", "abm171ce342b32b9"]
+    albumIdsForSpotify: ["abm171ce33efd7d4", "abm171ce340ea0af", "abm171ce342b32b9"],
+    albumIdsForAppleMusic: ["abm171ce33efd7d4", "abm171ce340ea0af", "abm171ce342b32b9"],
   }) {
     album {
       id
