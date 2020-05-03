@@ -1,6 +1,6 @@
 ### アーティストを追加したい
 ```graphql
-mutation {
+mutation upsertArtist {
   upsertArtist(input: {
     appleMusicId: "id",
     spotifyId: "id"
@@ -23,7 +23,7 @@ mutation {
 
 ### アルバムを追加したい
 ```graphql
-mutation {
+mutation upsertAlbum {
   upsertAlbum(input: {
     albumId: "id",
     appleMusicId: "id",
@@ -52,7 +52,7 @@ mutation {
 
 ### ステータスを変更したい
 ```graphql
-mutation {
+mutation changeStatus {
   changeStatus(input: {
     id: "id",
     status: PENDING
@@ -78,7 +78,6 @@ mutation {
 
 ### 複数アルバムを単一アルバムへ統合する
 ```graphql
-
 mutation compactAlbum {
   compactAlbum(input: {
     name: "オリジナル・サウンドトラック 風の伝説ザナドゥ",
