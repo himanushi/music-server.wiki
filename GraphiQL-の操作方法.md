@@ -55,7 +55,9 @@ mutation upsertAlbum {
 ```graphql
 mutation changeStatus {
   changeStatus(input: {
-    id: "id",
+    artistId: "id",
+    albumId: "id",
+    trackId: "id",
     status: PENDING
   }){
     model {
