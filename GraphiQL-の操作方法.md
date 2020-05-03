@@ -77,7 +77,7 @@ mutation changeStatus {
 }
 ```
 
-### 複数アルバムを単一アルバムへ統合する
+### 複数アルバムを単一アルバムへ統合する(vol.1, vol.2 などのアルバム)
 albumIdsForSpotify または albumIdsForAppleMusic のどちらかに入力する
 ```graphql
 mutation compactAlbum {
@@ -85,6 +85,62 @@ mutation compactAlbum {
     name: "オリジナル・サウンドトラック 風の伝説ザナドゥ",
     albumIdsForSpotify: ["abm171ce33efd7d4", "abm171ce340ea0af", "abm171ce342b32b9"],
     albumIdsForAppleMusic: ["abm171ce33efd7d4", "abm171ce340ea0af", "abm171ce342b32b9"],
+  }) {
+    album {
+      id
+      releaseDate
+      appleMusicAlbum {
+        id
+        name
+      }
+      itunesAlbum {
+        id
+        name
+      }
+      spotifyAlbum {
+        id
+        name
+      }
+    }
+    error
+  }
+}
+```
+
+### 統合されたアルバムを解除する
+```graphql
+mutation uncompactAlbum {
+  uncompactAlbum(input: {
+    albumIdForAppleMusic:"id",
+    albumIdForSpotify:"id",
+  }) {
+    albums {
+      id
+      releaseDate
+      appleMusicAlbum {
+        id
+        name
+      }
+      itunesAlbum {
+        id
+        name
+      }
+      spotifyAlbum {
+        id
+        name
+      }
+    }
+    error
+  }
+}
+```
+
+### 別アルバムを同一アルバムとして認識させたい
+収録曲数によって別アルバムとして認識されている場合に使用する
+```graphql
+mutation mixAlbum {
+  mixAlbum(input: {
+    albumIds: ["abm171cbefd77f75", "abm171cbf37ea54d"]
   }) {
     album {
       id
