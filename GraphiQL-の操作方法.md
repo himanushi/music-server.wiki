@@ -58,7 +58,7 @@ mutation changeStatus {
     artistId: "id",
     albumId: "id",
     trackId: "id",
-    status: PENDING
+    status: pending
   }){
     model {
       __typename
