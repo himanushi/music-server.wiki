@@ -26,3 +26,9 @@ steep check
 // 特定のクラスのみ検証
 steep check app/models/album.rb
 ```
+
+## 参考
+* https://github.com/ruby/rbs
+* https://github.com/pocke/rbs_rails
+* https://github.com/himanushi/music-server/pull/32
+* https://developer.squareup.com/blog/the-state-of-ruby-3-typing/
