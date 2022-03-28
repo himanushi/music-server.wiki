@@ -1,11 +1,9 @@
 雑にメモ
 
-rbs 追加
-今の所 rbs 検証するのは steep しかない(sorbet もいつか対応するらしい)
+ローカルに gem 追加
 ```ruby
-  gem "rbs"
-  gem 'rbs_rails'
-  gem "steep"
+sudo gem install steep -v 0.47.1
+sudo gem install prettier -v 1.6.1
 ```
 
 rails 基礎 rbs コピー&作成
