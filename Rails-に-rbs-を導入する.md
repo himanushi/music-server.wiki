@@ -3,7 +3,8 @@
 ローカルに gem 追加
 以下のバージョンじゃないと正常に動作しない
 ```ruby
-sudo gem install steep -v 0.43.1
+sudo gem install rbs -v 1.6.1
+sudo gem install steep -v 0.46.0
 sudo gem install prettier -v 2.0.0
 ```
 
