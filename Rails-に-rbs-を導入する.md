@@ -10,22 +10,10 @@ sudo gem install prettier -v 2.0.0
 
 rails 基礎 rbs コピー&作成
 ```
-rake copy_signature_files
-rake generate_rbs_for_model
+bin/rake rbs_rails:all
 ```
 
-個別にメソッド追加
-```
-rbs prototype rb app/models/album.rb
-```
-
-rbs　検証
-```
-// 全て検証
-steep check
-// 特定のクラスのみ検証
-steep check app/models/album.rb
-```
+steep は vscode のプラグインを使用する
 
 ## 参考
 * https://github.com/ruby/rbs
