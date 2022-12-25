@@ -36,3 +36,35 @@ select @rownum:=@rownum+1 as rank, tt1.id, tt2.name from
 ) ttt1
 order by ttt1.rank desc
 ```
+
+## 今年の人気トラック
+
+```sql
+select concat("位 ", ttt1.name, "
+https://video-game-music.net/tracks/", ttt1.id) from (
+select tt1.id, tt1.popularity + tt3.popularity as popularity, tt4.name from (
+    select favorable_id as id, count(*) * 100 as popularity from favorites
+    where favorable_type = 'Track' and created_at >= '2022-01-01' and created_at <= '2022-12-31'
+    group by favorable_id
+) tt1 inner join (
+  select track_id as id from album_has_tracks at inner join
+  (
+    select al.id as id
+    from apple_music_albums as ap inner join albums as al on ap.album_id = al.id
+    where al.status = 1 and ap.release_date >= '2022-01-01' and ap.release_date <= '2022-12-31'
+  ) t1
+  on at.album_id = t1.id
+) tt2 inner join (
+  select REPLACE(page_location, '/tracks/', '') as id, count(*) * 10 as popularity
+  from page_view_logs
+  where page_location like '/tracks/%'
+  group by page_location
+  having count(*) > 1
+  order by count(*) desc
+) tt3 inner join (
+  select track_id as id, name from apple_music_tracks
+) tt4
+on tt1.id = tt2.id and tt1.id = tt3.id and tt1.id = tt4.id
+) ttt1
+order by ttt1.popularity asc
+```
