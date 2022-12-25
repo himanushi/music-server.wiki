@@ -12,7 +12,9 @@ select count(*) from (
 
 ```sql
 SET @rownum=0;
-select CONCAT(@rownum:=@rownum+1, '位 ', tt2.name, ' video-game-music.net/albums/', tt1.id) from
+select concat(rank, "位 ", ttt1.name, "
+https://video-game-music.net/albums/", ttt1.id) from (
+select @rownum:=@rownum+1 as rank, tt1.id, tt2.name from
 (
   select t1.id as id, t1.popularity + t2.popularity as popularity from (
     select REPLACE(page_location, '/albums/', '') as id, count(*) * 100 as popularity
@@ -26,10 +28,11 @@ select CONCAT(@rownum:=@rownum+1, '位 ', tt2.name, ' video-game-music.net/album
     where favorable_type = 'Album' and created_at >= '2022-01-01' and created_at <= '2022-12-31'
     group by favorable_id
   ) t2 on t1.id = t2.id
-  order by t1.popularity asc
 ) tt1 inner join (
   select al.id as id, ap.name as name
   from apple_music_albums as ap inner join albums as al on ap.album_id = al.id
   where al.status = 1 and ap.release_date >= '2022-01-01' and ap.release_date <= '2022-12-31'
 ) tt2 on tt1.id = tt2.id
+) ttt1
+order by ttt1.rank desc
 ```
