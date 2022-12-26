@@ -13,9 +13,9 @@ select count(*) from (
 ```sql
 SET @rownum=0;
 select concat(rank, "位 ", ttt1.name, "
-https://video-game-music.net/albums/", ttt1.id) from (
-select @rownum:=@rownum+1 as rank, tt1.id, tt2.name from
-(
+https://music.apple.com/jp/album/", ttt1.id, "?at=1001lxy6") from (
+select @rownum:=@rownum+1 as rank, tt2.apple_music_id as id, tt2.name from
+( 
   select t1.id as id, t1.popularity + t2.popularity as popularity from (
     select REPLACE(page_location, '/albums/', '') as id, count(*) * 100 as popularity
     from page_view_logs
@@ -29,7 +29,7 @@ select @rownum:=@rownum+1 as rank, tt1.id, tt2.name from
     group by favorable_id
   ) t2 on t1.id = t2.id
 ) tt1 inner join (
-  select al.id as id, ap.name as name
+  select al.id as id, ap.name as name, ap.apple_music_id as apple_music_id
   from apple_music_albums as ap inner join albums as al on ap.album_id = al.id
   where al.status = 1 and ap.release_date >= '2022-01-01' and ap.release_date <= '2022-12-31'
 ) tt2 on tt1.id = tt2.id
@@ -41,15 +41,15 @@ order by ttt1.rank desc
 
 ```sql
 select concat("位 ", ttt1.name, "
-https://video-game-music.net/tracks/", ttt1.id) from (
-select tt1.id, tt1.popularity + tt3.popularity as popularity, tt4.name from (
+https://music.apple.com/jp/album/", ttt1.album_apple_music_id, "?i=", ttt1.track_apple_music_id) from (
+select tt2.album_apple_music_id, tt1.popularity + tt3.popularity as popularity, tt4.name, tt4.track_apple_music_id from (
     select favorable_id as id, count(*) * 100 as popularity from favorites
     where favorable_type = 'Track' and created_at >= '2022-01-01' and created_at <= '2022-12-31'
     group by favorable_id
 ) tt1 inner join (
-  select track_id as id from album_has_tracks at inner join
+  select track_id as id, album_apple_music_id from album_has_tracks at inner join
   (
-    select al.id as id
+    select al.id as id, ap.apple_music_id as album_apple_music_id
     from apple_music_albums as ap inner join albums as al on ap.album_id = al.id
     where al.status = 1 and ap.release_date >= '2022-01-01' and ap.release_date <= '2022-12-31'
   ) t1
@@ -62,7 +62,7 @@ select tt1.id, tt1.popularity + tt3.popularity as popularity, tt4.name from (
   having count(*) > 1
   order by count(*) desc
 ) tt3 inner join (
-  select track_id as id, name from apple_music_tracks
+  select track_id as id, name, apple_music_id as track_apple_music_id from apple_music_tracks
 ) tt4
 on tt1.id = tt2.id and tt1.id = tt3.id and tt1.id = tt4.id
 ) ttt1
