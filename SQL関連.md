@@ -41,7 +41,7 @@ order by ttt1.rank desc
 
 ```sql
 select concat("位 ", ttt1.name, "
-https://music.apple.com/jp/album/", ttt1.album_apple_music_id, "?i=", ttt1.track_apple_music_id) from (
+https://music.apple.com/jp/album/", ttt1.album_apple_music_id, "?i=", ttt1.track_apple_music_id, "&at=1001lxy6") from (
 select tt2.album_apple_music_id, tt1.popularity + tt3.popularity as popularity, tt4.name, tt4.track_apple_music_id from (
     select favorable_id as id, count(*) * 100 as popularity from favorites
     where favorable_type = 'Track' and created_at >= '2022-01-01' and created_at <= '2022-12-31'
