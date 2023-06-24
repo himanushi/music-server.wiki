@@ -11,7 +11,9 @@ select count(*) from (
 ## 今年の人気アルバム
 
 ```sql
+-- 1. 以下を実行する
 SET @rownum=0;
+-- 2. 次に以下を実行する
 select concat(rank, "位 ", ttt1.name, "
 https://music.apple.com/jp/album/", ttt1.id, "?at=1001lxy6") from (
 select @rownum:=@rownum+1 as rank, tt2.apple_music_id as id, tt2.name from
@@ -25,16 +27,54 @@ select @rownum:=@rownum+1 as rank, tt2.apple_music_id as id, tt2.name from
     order by count(*) desc
   ) t1 inner join (
     select favorable_id as id, count(*) * 1000 as popularity from favorites
-    where favorable_type = 'Album' and created_at >= '2022-01-01' and created_at <= '2022-12-31'
+    where favorable_type = 'Album' and created_at >= '2023-01-01' and created_at <= '2023-06-30'
     group by favorable_id
   ) t2 on t1.id = t2.id
 ) tt1 inner join (
   select al.id as id, ap.name as name, ap.apple_music_id as apple_music_id
   from apple_music_albums as ap inner join albums as al on ap.album_id = al.id
-  where al.status = 1 and ap.release_date >= '2022-01-01' and ap.release_date <= '2022-12-31'
+  where al.status = 1 and ap.release_date >= '2023-01-01' and ap.release_date <= '2023-06-30'
 ) tt2 on tt1.id = tt2.id
 ) ttt1
-order by ttt1.rank desc
+order by ttt1.rank desc;;
+
+
+
+select t1.id as id, t1.popularity + t2.popularity as popularity from (
+    select REPLACE(page_location, '/albums/', '') as id, count(*) * 100 as popularity
+    from page_view_logs
+    where page_location like '/albums/%'
+    group by page_location
+    having count(*) > 5
+    order by count(*) desc
+  ) t1 inner join (
+    select favorable_id as id, count(*) * 1000 as popularity from favorites
+    where favorable_type = 'Album' and created_at >= '2023-01-01' and created_at <= '2023-06-31'
+    group by favorable_id
+  ) t2 on t1.id = t2.id
+  
+  ;;;
+  
+  
+  select @rownum:=@rownum+1 as rank, tt2.apple_music_id as id, tt2.name from
+( 
+  select t1.id as id, t1.popularity + t2.popularity as popularity from (
+    select REPLACE(page_location, '/albums/', '') as id, count(*) * 100 as popularity
+    from page_view_logs
+    where page_location like '/albums/%'
+    group by page_location
+    having count(*) > 5
+    order by count(*) desc
+  ) t1 inner join (
+    select favorable_id as id, count(*) * 1000 as popularity from favorites
+    where favorable_type = 'Album' and created_at >= '2023-01-01' and created_at <= '2023-06-31'
+    group by favorable_id
+  ) t2 on t1.id = t2.id
+) tt1 inner join (
+  select al.id as id, ap.name as name, ap.apple_music_id as apple_music_id
+  from apple_music_albums as ap inner join albums as al on ap.album_id = al.id
+  where al.status = 1 and ap.release_date >= '2023-01-01' and ap.release_date <= '2023-06-31'
+) tt2 on tt1.id = tt2.id
 ```
 
 ## 今年の人気トラック
